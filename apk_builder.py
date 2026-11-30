@@ -670,13 +670,14 @@ class ApkBuilderApp(tk.Tk):
                 self.status_chip.set_state("success")
             if ok:
                 self.open_btn.configure(state="normal")
+            text = message
             log_file = self.auto_save_build_log(ok)
             if log_file:
                 self.append_log(f"\n▸ Build-log opgeslagen:\n  {log_file}\n", "info")
-                message = f"{message}\n\nLog:\n{log_file}"
+                text = f"{text}\n\nLog:\n{log_file}"
             if ok and warnings > 0:
-                message += f"\n\n⚠ {warnings} waarschuwing(en) in de log."
-            (messagebox.showinfo if clean else (messagebox.showwarning if ok else messagebox.showerror))("Airux Tech", message)
+                text += f"\n\n⚠ {warnings} waarschuwing(en) in de log."
+            (messagebox.showinfo if clean else (messagebox.showwarning if ok else messagebox.showerror))("Airux Tech", text)
 
         self.after(0, done)
 

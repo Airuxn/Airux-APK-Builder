@@ -307,6 +307,35 @@ def test_install_desktop_script(tmp_path: Path) -> None:
     assert "/path/to/" not in text
 
 
+def _finish_dialog(monkeypatch, ok: bool, log_file: str | None, warnings: int) -> tuple[str, str]:
+    class Stub:
+        def __getattr__(self, _name):
+            return lambda *a, **k: None
+
+    app = ab.ApkBuilderApp.__new__(ab.ApkBuilderApp)
+    app.progress = app.build_btn = app.status_chip = app.open_btn = Stub()
+    app.after = lambda _ms, fn: fn()
+    app.append_log = lambda *a, **k: None
+    app.scan_build_log_issues = lambda: (warnings, 0)
+    app.auto_save_build_log = lambda _ok: log_file
+    shown: list[tuple[str, str]] = []
+    for kind in ("showinfo", "showwarning", "showerror"):
+        monkeypatch.setattr(ab.messagebox, kind, lambda _t, msg, kind=kind: shown.append((kind, msg)))
+    app.ui_finish(ok, "Build geslaagd")
+    assert len(shown) == 1
+    return shown[0]
+
+
+def test_ui_finish_appends_log_path_and_warnings(monkeypatch) -> None:
+    kind, msg = _finish_dialog(monkeypatch, ok=True, log_file="/tmp/build.log", warnings=2)
+    assert kind == "showwarning"
+    assert msg == "Build geslaagd\n\nLog:\n/tmp/build.log\n\n⚠ 2 waarschuwing(en) in de log."
+
+
+def test_ui_finish_clean_build_without_log(monkeypatch) -> None:
+    assert _finish_dialog(monkeypatch, ok=True, log_file=None, warnings=0) == ("showinfo", "Build geslaagd")
+
+
 def test_start_sh_syntax() -> None:
     subprocess.run(["bash", "-n", str(REPO_ROOT / "Start.sh")], check=True)
 
