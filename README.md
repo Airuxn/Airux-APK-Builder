@@ -2,13 +2,13 @@
 
 Desktop GUI to build **Android APKs locally** with **Expo EAS** (`eas build --local`). Wood-panel Airux Tech UI, live coloured build log, preflight checks for Node / Android SDK / Expo, and auto-named APK + log export.
 
-**Status:** stable · **Stack:** Python 3.10+ · tkinter · EAS CLI · [MIT](LICENSE)
+**Status:** stable · **Stack:** Python 3.10+ · tkinter · EAS CLI · [PolyForm Noncommercial](LICENSE)
 
 **Project age:** first public release on 2026-08-07 — this repo is a few days old and intentionally scoped to one job: turn an Expo app folder into a local Android APK with minimal friction.
 
 [![CI](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Airuxn/Airux-APK-Builder/branch/main/graph/badge.svg)](https://codecov.io/gh/Airuxn/Airux-APK-Builder)
-[![License](https://img.shields.io/github/license/Airuxn/Airux-APK-Builder)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
 **Quality:** CI (Ruff, pip-audit, pytest, py_compile, ShellCheck) · CodeQL · Dependabot
 
@@ -174,7 +174,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and PR expectations.
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see the [LICENSE](LICENSE) file for details. You may use, study and modify it for personal, educational and research purposes; commercial use is not permitted.
 
 ---
 

@@ -45,4 +45,4 @@ Document AIRUX_APK_DEFAULT_PROJECT in README
 
 ## License
 
-By contributing, you agree your contributions are licensed under the [MIT License](LICENSE).
+By contributing, you agree your contributions are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
