@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Airux-APK-Builder"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: Michaël
+    family-names: Vander Haegen
+repository-code: "https://github.com/Airuxn/Airux-APK-Builder"
+url: "https://github.com/Airuxn/Airux-APK-Builder"
+license: Apache-2.0
+version: "1.0.0"
+keywords:
+  - android
+  - expo
+  - eas
+  - apk

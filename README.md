@@ -2,13 +2,13 @@
 
 Desktop GUI to build **Android APKs locally** with **Expo EAS** (`eas build --local`). Wood-panel Airux Tech UI, live coloured build log, preflight checks for Node / Android SDK / Expo, and auto-named APK + log export.
 
-**Status:** stable · **Stack:** Python 3.10+ · tkinter · EAS CLI · [MIT](LICENSE)
+**Status:** stable · **Stack:** Python 3.10+ · tkinter · EAS CLI · [Apache-2.0](LICENSE)
 
 **Project age:** first public release on 2026-08-07 — this repo is a few days old and intentionally scoped to one job: turn an Expo app folder into a local Android APK with minimal friction.
 
 [![CI](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Airuxn/Airux-APK-Builder/branch/main/graph/badge.svg)](https://codecov.io/gh/Airuxn/Airux-APK-Builder)
-[![License](https://img.shields.io/github/license/Airuxn/Airux-APK-Builder)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Quality:** CI (Ruff, pip-audit, pytest, py_compile, ShellCheck) · CodeQL · Dependabot
 
@@ -174,7 +174,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and PR expectations.
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+Licensed under the **[Apache License, Version 2.0](LICENSE)**. Commercial use and forks are
+allowed. Redistributions must include [LICENSE](LICENSE) and [NOTICE](NOTICE) (copyright and
+**Airuxn** attribution). Link to this repository in docs or credits; see [CITATION.cff](CITATION.cff)
+for academic citation.
 
 ---
 
