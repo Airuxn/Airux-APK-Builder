@@ -1,142 +1,117 @@
-# Airux APK Builder
+<div align="center">
 
-Desktop GUI to build **Android APKs locally** with **Expo EAS** (`eas build --local`). Wood-panel Airux Tech UI, live coloured build log, preflight checks for Node / Android SDK / Expo, and auto-named APK + log export.
-
-**Status:** stable · **Stack:** Python 3.10+ · tkinter · EAS CLI · [Apache-2.0](LICENSE)
-
-**Project age:** first public release on 2026-08-07 — this repo is a few days old and intentionally scoped to one job: turn an Expo app folder into a local Android APK with minimal friction.
+<h1 align="center">
+Airux-APK-Builder<br>
 
 [![CI](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/Airux-APK-Builder/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/Airuxn/Airux-APK-Builder/branch/main/graph/badge.svg)](https://codecov.io/gh/Airuxn/Airux-APK-Builder)
+[![codecov](https://codecov.io/gh/Airuxn/Airux-APK-Builder/graph/badge.svg)](https://codecov.io/gh/Airuxn/Airux-APK-Builder)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**Quality:** CI (Ruff, pip-audit, pytest, py_compile, ShellCheck) · CodeQL · Dependabot
+</h1>
+
+### Local Expo EAS Android APK builds — desktop GUI, no cloud minutes
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/images/ui_walkthrough.mp4">
+        <img src="docs/images/ui_walkthrough.webp" width="70%" alt="Airux APK Builder: preflight tiles, project and output paths, and the live build log">
+      </a>
+      <br />
+      <sub><b>Desktop walkthrough</b> — preflight tiles, project and output paths, and the live build log. Recorded from the real tkinter app. No APK was built during the recording.</sub>
+    </td>
+  </tr>
+</table>
+
+**[Install](#quick-start)** · **[Documentation](#documentation)** · **[Requirements](#requirements)** · **[License](#license)**
+
+One tkinter app that runs a local Expo EAS Android preview build and copies the newest APK into an output folder as `airux-tech-{slug}-{stamp}.apk`. The UI is in Dutch. Signing stays on the machine that runs the build.
+
+<sub>By <a href="https://github.com/Airuxn">Airuxn</a> · tkinter · Linux</sub>
+
+| Highlight | Detail |
+| --- | --- |
+| Build | `npx eas-cli build -p android --profile preview --local` |
+| Preflight | Node.js, Android SDK, Expo / EAS login |
+| Project | Folder with `eas.json`, or a parent that contains `mobile` or `apps/mobile` |
+| Output | `airux-tech-{slug}-{stamp}.apk` plus a `.success.log` or `.failed.log` |
+| Host | Linux desktop, Python 3.10+, Node.js 20+ |
+
+</div>
 
 ---
 
 ## Quick start
 
+**Linux** with a display, Python 3.10+ including `tkinter`, and the Android toolchain below.
+
 ```bash
 git clone https://github.com/Airuxn/Airux-APK-Builder.git
 cd Airux-APK-Builder
 ./Start.sh
-# or: python3 apk_builder.py
 ```
 
-Linux desktop shortcut (optional):
+`Start.sh` runs `python3 apk_builder.py`.
 
-```bash
-bash scripts/install-desktop.sh
-# or also copy to ~/Desktop:
-bash scripts/install-desktop.sh "$HOME/Desktop/Airux-APK-Builder.desktop"
+| Optional | Command / link |
+| --- | --- |
+| Desktop launcher | `bash scripts/install-desktop.sh` |
+| Also copy the launcher | `bash scripts/install-desktop.sh "$HOME/Desktop/Airux-APK-Builder.desktop"` |
+| Prefill the project field | `AIRUX_APK_DEFAULT_PROJECT` — directory that contains `eas.json` |
+| Ecosysteem button URL | `AIRUX_BRAND_URL` (default `https://the-airux-ecosystem.vercel.app/`) |
+| Toolchain smoke check | `bash scripts/check-setup.sh` |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  UI[tkinter GUI] --> Check[Preflight tiles]
+  Check --> Node[node / npx]
+  Check --> SDK[Android SDK]
+  Check --> EAS[eas-cli whoami]
+  UI --> Build["eas-cli build --local"]
+  Build --> Find[Newest APK]
+  Find --> Out["airux-tech slug stamp"]
+  Build --> Log[Coloured build log]
 ```
 
----
+The window is the product. [`builder_core.py`](builder_core.py) holds the checks, log classification, Expo slug, and APK search so those pieces can be tested without a display. Details: [docs/development.md](docs/development.md).
 
-## What you get
+## Documentation
 
-- **Local EAS preview builds** — no Expo cloud build minutes for day-to-day APKs
-- **Preflight tiles** — Node.js, Android SDK, Expo/EAS login (click to re-check)
-- **Live build log** — colour tags for errors, warnings, and success
-- **Auto artefacts** after each run:
-  - APK: `airux-tech-{slug}-{stamp}.apk`
-  - Log: `airux-tech-{slug}-{stamp}.success.log` or `.failed.log`
-- **Manual log export** and open-output-folder actions
+Full guides: **[docs/](docs/README.md)**
 
----
+| Guide | Topics |
+| --- | --- |
+| [Usage](docs/usage.md) | Preflight, project path, output names, log export |
+| [Development](docs/development.md) | Layout, tests, CI, coverage scope |
+| [Security](SECURITY.md) | Local builds, credentials, reporting |
+| [Changelog](CHANGELOG.md) | Release history |
 
 ## Requirements
 
-| Component | Requirement |
-|-----------|-------------|
-| OS | Linux desktop with a display (tkinter / X11 or Wayland) |
-| Python | 3.10+ with `tkinter` |
-| Node.js | 20+ (`node`, `npx`) |
-| Android | SDK (`ANDROID_HOME` or `~/Android/Sdk`) |
-| JDK | 17 (optional auto-detect: `~/.local/jdk-17`) |
-| Expo | `npx eas-cli login` for your Expo account |
-| Project | Expo app folder with `eas.json` (typically `apps/mobile`) |
+| | |
+| --- | --- |
+| **OS** | Linux desktop (X11 or Wayland) with `tkinter` |
+| **Python** | 3.10+ |
+| **Node.js** | 20+ (`node` and `npx` on `PATH`) |
+| **Android** | SDK at `ANDROID_HOME` or `~/Android/Sdk` |
+| **JDK** | 17. If `JAVA_HOME` is unset and `~/.local/jdk-17/bin/java` exists, the build uses that JDK |
+| **Expo** | `npx eas-cli login` for the account that owns the app |
+| **Project** | Expo app folder with `eas.json` |
 
-Optional env:
+Share finished APKs through Drive or a similar file share. Messaging apps often block or corrupt APKs.
 
-| Variable | Description |
-|----------|-------------|
-| `AIRUX_APK_DEFAULT_PROJECT` | Prefill project path (must contain `eas.json`) |
-| `AIRUX_BRAND_URL` | Override Ecosysteem button URL |
-| `ANDROID_HOME` / `JAVA_HOME` | Standard Android / JDK paths |
+## Capabilities
 
----
-
-## Usage
-
-1. Start the app (`./Start.sh`).
-2. Confirm the system tiles are green (or fix Node / SDK / `eas whoami`).
-3. Choose your Expo **project folder** (directory that contains `eas.json`) and an **output folder**.
-4. Click **Build APK** — the UI runs:
-
-   ```bash
-   npx eas-cli build -p android --profile preview --local
-   ```
-
-5. On success, the newest `.apk` under the project is copied into the output folder with an Airux Tech filename.
-
-> Tip: share APKs via Drive (or similar), not WhatsApp — messaging apps often corrupt or block APKs.
-
----
-
-## Repository layout
-
-| Path | Description |
-|------|-------------|
-| [`apk_builder.py`](apk_builder.py) | Main tkinter application (GUI) |
-| [`builder_core.py`](builder_core.py) | Pure, testable helper functions used by the GUI |
-| [`Start.sh`](Start.sh) | Launcher |
-| [`Airux-APK-Builder.desktop`](Airux-APK-Builder.desktop) | Linux desktop entry |
-| [`tests/`](tests/) | Unit tests for pure helpers in `builder_core.py` and shell scripts |
-| [`scripts/check-setup.sh`](scripts/check-setup.sh) | Local toolchain smoke check |
-| [`scripts/install-desktop.sh`](scripts/install-desktop.sh) | Install Linux `.desktop` launcher |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI |
-
----
-
-## Testing strategy
-
-Coverage is measured by `pytest --cov=builder_core` and reported to Codecov.
-The badge reflects the **pure, display-free helpers** in [`builder_core.py`](builder_core.py):
-
-- `classify_log_line` / `_line_ignored_for_scan` — EAS/local-build log-line classification
-- `read_app_slug` — Expo slug parsing and sanitization for auto-generated filenames
-- `find_newest_apk` — APK discovery with cache-directory filtering
-- `check_node`, `check_android`, `check_eas` — local toolchain smoke checks
-- `scripts/install-desktop.sh` — Linux desktop-entry install
-
-The GUI layer in `apk_builder.py` (`ApkBuilderApp`, `ShimmerHeader`, `PreflightTile`,
-`AccentPanel`, `BuildButton`, `StatusChip`, and event handlers) is **not** included
-in the coverage badge because it requires a display server (X11/Wayland). CI still
-validates it with `python -m py_compile apk_builder.py`, and manual desktop QA is
-run on a Linux workstation. Real GUI coverage would need Xvfb-based headless tkinter
-fixtures, which we have not added yet.
-
----
-
-## What makes this different
-
-Most Expo APK tooling is cloud-first. Airux APK Builder keeps the build **local** so
-you retain full control of your Android keystore, signing credentials, and network
-path. It is intentionally a single-file desktop app rather than a SaaS wrapper or
-full CI pipeline.
-
-### Lessons learned
-
-- **Separate the testable bits.** A polished tkinter UI is fast to build but hard to
-  unit-test without a display. Putting pure helpers into `builder_core.py` makes the
-  coverage badge honest and the GUI easy to ignore in Codecov.
-- **Real coverage > high coverage.** The helper suite is small, but every tested
-  function does a real job the app depends on.
-- **CI is part of the product.** Ruff, `pip-audit`, compile checks, and pytest all
-  run before a commit is pushed, so a reviewer can trust the green checkmark.
-
----
+- Local EAS preview builds — the GUI does not spend Expo cloud build minutes
+- Clickable preflight tiles for Node.js, Android SDK, and Expo / EAS
+- Live build log with error, warning, and success colours
+- Copies the newest project APK to `airux-tech-{slug}-{stamp}.apk`
+- Writes `airux-tech-{slug}-{stamp}.success.log` or `.failed.log` next to the APK
+- Manual log export and an output-folder button after a successful copy
+- Resolves `eas.json` in the chosen folder, in `mobile/`, or in `apps/mobile/`
 
 ## Development
 
@@ -150,51 +125,35 @@ python3 -m py_compile apk_builder.py
 bash scripts/check-setup.sh
 ```
 
----
+Coverage on the badge is scoped to [`builder_core.py`](builder_core.py). The tkinter window stays outside that number — [docs/development.md](docs/development.md).
 
-## Security
+## License
 
-This tool runs **local** builds with your machine’s Node, Android SDK, and Expo credentials. It does not ship secrets and does not open a network service. Treat Expo tokens and keystores like production credentials.
+Licensed under **[Apache License 2.0](LICENSE)** — commercial use allowed. Redistribution
+must include [LICENSE](LICENSE) and [NOTICE](NOTICE) (copyright and **Airuxn** attribution).
+For academic work, cite via [CITATION.cff](CITATION.cff).
 
-See [SECURITY.md](SECURITY.md) for the security model and reporting.
+<details>
+<summary><b>Third-party components</b></summary>
 
----
+Android packages are produced by [Expo](https://expo.dev/) and
+[EAS CLI](https://docs.expo.dev/eas/). The app itself is Python and tkinter.
+Those projects keep their own licenses.
 
-## 🤝 Contributing
+</details>
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit changes: `git commit -am 'Add feature'`
-4. Push to branch: `git push origin feature-name`
-5. Submit a Pull Request
+## Support
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and PR expectations.
-
----
-
-## 📄 License
-
-Licensed under the **[Apache License, Version 2.0](LICENSE)**. Commercial use and forks are
-allowed. Redistributions must include [LICENSE](LICENSE) and [NOTICE](NOTICE) (copyright and
-**Airuxn** attribution). Link to this repository in docs or credits; see [CITATION.cff](CITATION.cff)
-for academic citation.
+Questions and bugs: [open an issue](https://github.com/Airuxn/Airux-APK-Builder/issues).
+Security: [SECURITY.md](SECURITY.md).
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## 🙏 Acknowledgments
+<div align="center">
 
-- [Expo](https://expo.dev/) / [EAS CLI](https://docs.expo.dev/eas/) — local Android builds
-- [React Native](https://reactnative.dev/) — mobile runtime behind Expo apps
+⭐ **If this project has been useful, please star the repo.**
 
----
+[![Star on GitHub](https://img.shields.io/github/stars/Airuxn/Airux-APK-Builder?style=social&label=Star)](https://github.com/Airuxn/Airux-APK-Builder)
 
-## 📞 Support
-
-For support and questions:
-
-- Create an issue on [GitHub](https://github.com/Airuxn/Airux-APK-Builder/issues)
-- Security: see [SECURITY.md](SECURITY.md)
-
----
-
-**⭐ If this project helped you, please give it a star!**
+</div>

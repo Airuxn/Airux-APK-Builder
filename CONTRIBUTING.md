@@ -4,7 +4,7 @@ Thanks for your interest in **Airux APK Builder**.
 
 ## Before you start
 
-- Read [README.md](README.md) and [SECURITY.md](SECURITY.md).
+- Read [README.md](README.md), the [documentation index](docs/README.md), and [SECURITY.md](SECURITY.md).
 - Search [existing issues](https://github.com/Airuxn/Airux-APK-Builder/issues) to avoid duplicates.
 - Do **not** open public issues for security exploits — see SECURITY.md.
 

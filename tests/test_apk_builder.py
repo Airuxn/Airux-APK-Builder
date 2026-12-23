@@ -314,7 +314,7 @@ def _finish_dialog(monkeypatch, ok: bool, log_file: str | None, warnings: int) -
 
     app = ab.ApkBuilderApp.__new__(ab.ApkBuilderApp)
     app.progress = app.build_btn = app.status_chip = app.open_btn = Stub()
-    app.after = lambda _ms, fn: fn()
+    app.call_on_ui = lambda fn: fn()
     app.append_log = lambda *a, **k: None
     app.scan_build_log_issues = lambda: (warnings, 0)
     app.auto_save_build_log = lambda _ok: log_file

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+import queue
 import shutil
 import subprocess
 import threading
@@ -154,7 +155,7 @@ class PreflightTile(tk.Canvas):
             def apply() -> None:
                 self.set_state("ok" if ok else "fail")
 
-            self.after(0, apply)
+            self.winfo_toplevel().call_on_ui(apply)
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -268,10 +269,26 @@ class ApkBuilderApp(tk.Tk):
         self._build_slug = "app"
         self._build_stamp = ""
         self.header: ShimmerHeader | None = None
+        self._ui_jobs: queue.Queue = queue.Queue()
 
         self._build_ui()
         self._seed_log()
+        self.after(40, self._drain_ui_jobs)
         self.after(500, self.run_all_checks)
+
+    def call_on_ui(self, fn) -> None:
+        """Queue work for the Tk main thread. Worker threads must not call Tk."""
+        self._ui_jobs.put(fn)
+
+    def _drain_ui_jobs(self) -> None:
+        while True:
+            try:
+                job = self._ui_jobs.get_nowait()
+            except queue.Empty:
+                break
+            job()
+        if self.winfo_exists():
+            self.after(40, self._drain_ui_jobs)
 
     def _build_ui(self) -> None:
         outer = tk.Frame(self, bg=AiruxTheme.BG, padx=18, pady=14)
@@ -457,7 +474,7 @@ class ApkBuilderApp(tk.Tk):
                 for tile, (ok, _) in results:
                     tile.set_state("ok" if ok else "fail")
 
-            self.after(0, apply)
+            self.call_on_ui(apply)
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -653,7 +670,7 @@ class ApkBuilderApp(tk.Tk):
         self.ui_finish(True, f"Build geslaagd\n\n{dest}")
 
     def ui_log(self, text: str, tag: str | None = None) -> None:
-        self.after(0, lambda: self.append_log(text, tag))
+        self.call_on_ui(lambda t=text, g=tag: self.append_log(t, g))
 
     def ui_finish(self, ok: bool, message: str) -> None:
         def done() -> None:
@@ -679,7 +696,7 @@ class ApkBuilderApp(tk.Tk):
                 text += f"\n\n⚠ {warnings} waarschuwing(en) in de log."
             (messagebox.showinfo if clean else (messagebox.showwarning if ok else messagebox.showerror))("Airux Tech", text)
 
-        self.after(0, done)
+        self.call_on_ui(done)
 
     def destroy(self) -> None:
         if self.header:
